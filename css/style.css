@@ -258,11 +258,11 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 .guests{overflow:hidden}
 .guests__rail{overflow:hidden;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .guests__track{display:flex;gap:22px;width:max-content;animation:tick 60s linear infinite}
-.guests__rail:hover .guests__track{animation-play-state:paused}
+@media (hover:hover){.guests__rail:hover .guests__track{animation-play-state:paused}}
 .guest{width:250px;flex-shrink:0;background:#fff;border-radius:28px;padding:10px 10px 16px;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
 .guest:nth-child(odd){transform:rotate(-2deg)}
 .guest:nth-child(even){transform:rotate(2deg) translateY(16px)}
-.guest:hover{transform:rotate(0) scale(1.04)}
+@media (hover:hover){.guest:hover{transform:rotate(0) scale(1.04)}}
 .guest img{width:100%;height:280px;object-fit:cover;border-radius:20px}
 .guest figcaption{padding:12px 8px 0;font-size:14px;color:var(--muted);line-height:1.3}
 .guest b{display:block;font-size:19px;color:var(--brown)}

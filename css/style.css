@@ -467,7 +467,6 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
   .rating small{font-size:11.5px}
   .award{font-size:11px;padding:4px 10px}
   .section{padding:56px 0}
-  .reveal{transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

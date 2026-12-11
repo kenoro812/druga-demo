@@ -265,6 +265,8 @@
     if (next < new Date(today.getFullYear(), today.getMonth(), 1)) return;
     view = next; renderCal();
   }));
+  // браузер может восстановить галочки после перезагрузки — синхронизируем размеры мойки
+  $('#washSizes').hidden = kind() === 'cat' || !$('#optWash').checked;
   renderCal();
   calc();
 

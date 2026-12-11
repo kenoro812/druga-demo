@@ -16,7 +16,7 @@
     e.target.classList.add('in');
     $$('.count', e.target).forEach(countUp);
     io.unobserve(e.target);
-  }), { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
   function countUp(el) {
     const to = +el.dataset.to, dec = +(el.dataset.dec || 0), d = 1400, t0 = performance.now();

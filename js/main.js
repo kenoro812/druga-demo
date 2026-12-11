@@ -297,9 +297,16 @@
   const pauseRail = ms => { railHold = performance.now() + ms; };
   rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pauseRail(1e9); });
   rail.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pauseRail(0); });
-  rail.addEventListener('touchstart', () => pauseRail(1e9), { passive: true });
-  rail.addEventListener('touchend', () => pauseRail(2500), { passive: true });
-  rail.addEventListener('scroll', () => { if (performance.now() < railHold) railPos = rail.scrollLeft; }, { passive: true });
+  let touching = false, programmatic = false;
+  rail.addEventListener('touchstart', () => { touching = true; pauseRail(1e9); }, { passive: true });
+  rail.addEventListener('touchend', () => { touching = false; pauseRail(2000); }, { passive: true });
+  rail.addEventListener('touchcancel', () => { touching = false; pauseRail(2000); }, { passive: true });
+  // любая прокрутка не от скрипта (свайп, инерция, колёсико) — ждём, пока успокоится
+  rail.addEventListener('scroll', () => {
+    if (programmatic) { programmatic = false; return; }
+    railPos = rail.scrollLeft;
+    if (!touching && railHold < 1e8) pauseRail(2000);
+  }, { passive: true });
   new IntersectionObserver(([e]) => { railVisible = e.isIntersecting; }).observe(rail);
   const railStep = t => {
     const dt = Math.min(64, t - (railLast || t)); railLast = t;
@@ -307,8 +314,8 @@
       const h = half();
       railPos += h / 60000 * dt;                 // полный круг за 60 с, как раньше
       if (railPos >= h) railPos -= h;
-      rail.scrollLeft = railPos;
-    } else if (rail.scrollLeft >= half()) { rail.scrollLeft -= half(); railPos = rail.scrollLeft; }
+      if (Math.abs(rail.scrollLeft - railPos) >= .5) { programmatic = true; rail.scrollLeft = railPos; }
+    }
     requestAnimationFrame(railStep);
   };
   requestAnimationFrame(railStep);

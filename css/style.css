@@ -256,7 +256,7 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 
 /* guests */
 .guests{overflow:hidden}
-.guests__rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.guests__rail{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .guests__rail::-webkit-scrollbar{display:none}
 .guests__track{display:flex;gap:22px;width:max-content;padding:0 11px}
 .guest{width:250px;flex-shrink:0;background:#fff;border-radius:28px;padding:10px 10px 16px;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
@@ -358,16 +358,13 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(5deg)}}
 @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(63,138,58,.5)}50%{box-shadow:0 0 0 16px rgba(63,138,58,0)}}
 
-/* "листайте ниже" — только на телефоне */
-.next-hint{display:none}
-@media (max-width:760px){
-  .next-hint{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:20px;z-index:39;transform:translate(-50%,0);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:700;color:var(--muted);box-shadow:0 10px 24px -12px rgba(80,50,20,.45),inset 0 0 0 1.5px var(--line);max-width:calc(100% - 180px);white-space:nowrap;transition:opacity .4s,transform .5s var(--ease)}
-  .next-hint b{color:var(--green);font-weight:900}
-  .next-hint span{overflow:hidden;text-overflow:ellipsis}
-  .next-hint svg{width:18px;height:24px;color:var(--green);flex-shrink:0;animation:nudge 1.8s ease-in-out infinite}
-  .next-hint.hide{opacity:0;transform:translate(-50%,30px);pointer-events:none}
-  .menu-open .next-hint{opacity:0;pointer-events:none}
-}
+/* «Ниже: …» — подсказка листать дальше */
+.next-hint{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:20px;z-index:39;transform:translate(-50%,0);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:700;color:var(--muted);box-shadow:0 10px 24px -12px rgba(80,50,20,.45),inset 0 0 0 1.5px var(--line);max-width:calc(100% - 180px);white-space:nowrap;transition:opacity .4s,transform .5s var(--ease)}
+.next-hint b{color:var(--green);font-weight:900}
+.next-hint span{overflow:hidden;text-overflow:ellipsis}
+.next-hint svg{width:18px;height:24px;color:var(--green);flex-shrink:0;animation:nudge 1.8s ease-in-out infinite}
+.next-hint.hide{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+.menu-open .next-hint{opacity:0;pointer-events:none}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
 /* modal */
@@ -471,4 +468,8 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+}
+@media (min-width:761px){
+  .next-hint{bottom:26px;font-size:14px;padding:9px 18px 9px 11px;cursor:pointer}
+  .next-hint:hover{box-shadow:0 12px 28px -12px rgba(80,50,20,.55),inset 0 0 0 1.5px var(--green)}
 }

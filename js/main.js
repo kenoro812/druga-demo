@@ -290,6 +290,28 @@
   const track = $('#guestsTrack');
   track.innerHTML += track.innerHTML;
   $$('.guest', track).slice(track.children.length / 2).forEach(g => g.setAttribute('aria-hidden', 'true'));
+  // прокрутка скриптом: на iPhone широкий анимированный слой не отрисовывается
+  const rail = track.parentElement;
+  let railPos = 0, railHold = 0, railLast = 0, railVisible = false;
+  const half = () => track.scrollWidth / 2;
+  const pauseRail = ms => { railHold = performance.now() + ms; };
+  rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pauseRail(1e9); });
+  rail.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pauseRail(0); });
+  rail.addEventListener('touchstart', () => pauseRail(1e9), { passive: true });
+  rail.addEventListener('touchend', () => pauseRail(2500), { passive: true });
+  rail.addEventListener('scroll', () => { if (performance.now() < railHold) railPos = rail.scrollLeft; }, { passive: true });
+  new IntersectionObserver(([e]) => { railVisible = e.isIntersecting; }).observe(rail);
+  const railStep = t => {
+    const dt = Math.min(64, t - (railLast || t)); railLast = t;
+    if (railVisible && t >= railHold && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      const h = half();
+      railPos += h / 60000 * dt;                 // полный круг за 60 с, как раньше
+      if (railPos >= h) railPos -= h;
+      rail.scrollLeft = railPos;
+    } else if (rail.scrollLeft >= half()) { rail.scrollLeft -= half(); railPos = rail.scrollLeft; }
+    requestAnimationFrame(railStep);
+  };
+  requestAnimationFrame(railStep);
 
   /* ---------- logo → в самый верх ---------- */
   $$('.logo').forEach(l => l.addEventListener('click', e => {

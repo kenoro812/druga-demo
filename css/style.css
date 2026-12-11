@@ -256,9 +256,9 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 
 /* guests */
 .guests{overflow:hidden}
-.guests__rail{overflow:hidden;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.guests__track{display:flex;gap:22px;width:max-content;animation:tick 60s linear infinite}
-@media (hover:hover){.guests__rail:hover .guests__track{animation-play-state:paused}}
+.guests__rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.guests__rail::-webkit-scrollbar{display:none}
+.guests__track{display:flex;gap:22px;width:max-content;padding:0 11px}
 .guest{width:250px;flex-shrink:0;background:#fff;border-radius:28px;padding:10px 10px 16px;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
 .guest:nth-child(odd){transform:rotate(-2deg)}
 .guest:nth-child(even){transform:rotate(2deg) translateY(16px)}

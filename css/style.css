@@ -395,8 +395,8 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 .lb__prev{left:10px}.lb__next{right:10px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--brown);color:#fff;padding:14px 22px;border-radius:999px;font-weight:800;z-index:120;transition:transform .5s var(--ease);max-width:calc(100% - 40px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,calc(100% + 60px));opacity:0;visibility:hidden;background:var(--brown);color:#fff;padding:14px 22px;border-radius:999px;font-weight:800;z-index:120;transition:transform .5s var(--ease),opacity .3s,visibility 0s .5s;max-width:calc(100% - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .3s}
 
 /* responsive */
 @media (max-width:1180px){
@@ -419,6 +419,8 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
   .steps{grid-row:auto}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}
   .faq__pic{display:none}
+  .faq__in{gap:0}
+  .head{margin-bottom:36px}
   .prices,.rooms,.rules{border-radius:36px}
 }
 @media (max-width:760px){

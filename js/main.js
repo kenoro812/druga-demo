@@ -162,9 +162,12 @@
       if ($('#optFood').checked) { total += FOOD * n * c; lines.push([`Питание от гостиницы`, FOOD * n * c]); }
     }
     if ($('#optTransfer').checked) { total += TRANSFER; lines.push(['Трансфер', TRANSFER]); }
-    if ($('#optWash').checked) { const w = kind() === 'cat' ? 2000 : +form.washSize.value; total += w * c; lines.push([`Мойка${c > 1 ? ' ×' + c : ''}`, w * c]); }
+    if ($('#optWash').checked) {
+      if (kind() === 'cat') lines.push([`Мойка${c > 1 ? ' ×' + c : ''}`, 'индивидуально']); // цена для кошек уточняется
+      else { const w = +form.washSize.value; total += w * c; lines.push([`Мойка${c > 1 ? ' ×' + c : ''}`, w * c]); }
+    }
     sumList.innerHTML = lines.length
-      ? lines.map(([t, v]) => `<li><span>${t}</span><b>${fmt(v)} ₽</b></li>`).join('')
+      ? lines.map(([t, v]) => `<li><span>${t}</span><b>${typeof v === 'number' ? fmt(v) + ' ₽' : v}</b></li>`).join('')
       : '<li><span>Выберите даты проживания</span><b>—</b></li>';
     animatePrice(total);
     return { k, n, c, total };
@@ -181,7 +184,7 @@
     if (e.target.id === 'optWash' || e.target.name === 'kind') {
       const cat = kind() === 'cat';
       $('#washSizes').hidden = cat || !$('#optWash').checked; // у кошек нет деления по размеру породы
-      $('#washHint').textContent = cat ? 'мойка, сушка, вычёсывание — от 2 000 ₽' : 'мойка, сушка, вычёсывание';
+      $('#washHint').textContent = cat ? 'мойка, сушка, вычёсывание — цена индивидуальная' : 'мойка, сушка, вычёсывание';
     }
     if (e.target === dFrom && dTo.value && dTo.value < dFrom.value) dTo.value = dFrom.value;
     if (e.target === dFrom || e.target === dTo) { dTo.min = dFrom.value || iso(today); renderCal(); }

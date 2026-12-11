@@ -289,6 +289,10 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 .nope li b{color:var(--brown)}
 
 /* reviews */
+.ratings{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.rating small{text-align:center;line-height:1.3}
+.rating--ya{position:relative;padding-top:26px}
+.award{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--yellow);color:var(--brown);font-weight:900;font-size:12px;padding:5px 12px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(200,150,0,.7)}
 .rating{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:26px;padding:16px 26px;box-shadow:var(--shadow);transition:transform .4s var(--ease)}
 .rating:hover{transform:translateY(-4px)}
 .rating b{font-size:40px;font-weight:900;line-height:1}
@@ -437,6 +441,13 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
   .cta__in{padding:36px 24px;border-radius:32px}
   .summary__total b{font-size:32px}
   .acc summary{font-size:16px;padding:18px 56px 18px 20px}
+  .ratings{width:100%;flex-wrap:nowrap;gap:10px;margin-top:8px}
+  .rating{flex:1 1 0;padding:14px 8px;border-radius:22px}
+  .rating--ya{padding-top:24px}
+  .rating b{font-size:32px}
+  .stars{font-size:15px;letter-spacing:1px}
+  .rating small{font-size:11.5px}
+  .award{font-size:11px;padding:4px 10px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

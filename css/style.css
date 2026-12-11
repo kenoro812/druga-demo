@@ -73,12 +73,11 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 .hero{position:relative;padding:60px 0 140px;background:radial-gradient(900px 500px at 85% 20%,var(--peach),transparent 60%),radial-gradient(700px 500px at 0% 90%,var(--mint),transparent 60%);overflow:hidden}
 .hero__in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:center;position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:var(--shadow)}
-.dot{width:9px;height:9px;border-radius:50%;background:#43c043;box-shadow:0 0 0 0 rgba(67,192,67,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(67,192,67,0)}100%{box-shadow:0 0 0 0 rgba(67,192,67,0)}}
+.dot{position:relative;display:inline-block;flex-shrink:0;width:9px;height:9px;border-radius:50%;background:#43c043}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(67,192,67,.55);animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3.2);opacity:0}}
 .hero h1{font-size:clamp(36px,5.2vw,64px);margin:22px 0 20px}
 .hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:14px;background:var(--yellow);z-index:-1;border-radius:8px;transform:scaleX(0);transform-origin:left;animation:mark 1s .8s var(--ease) forwards}
-@keyframes mark{to{transform:scaleX(1)}}
 .hero__lead{font-size:19px;color:var(--muted);max-width:540px}
 .hero__cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 40px}
 .hero__facts{list-style:none;display:flex;gap:34px;flex-wrap:wrap}

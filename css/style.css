@@ -424,6 +424,7 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 @media (max-width:760px){
   .header__phone{display:none}
   .header .btn--sm{margin-left:auto}
+  .hero .pill{display:none}
 }
 @media (max-width:560px){
   body{font-size:16px}

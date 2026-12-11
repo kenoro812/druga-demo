@@ -357,6 +357,18 @@ h2{font-size:clamp(30px,4.2vw,50px);margin-top:10px}
 .fab{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:26px;z-index:40;box-shadow:0 12px 30px -8px rgba(63,138,58,.8);animation:ring 3s infinite}
 @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(63,138,58,.5)}50%{box-shadow:0 0 0 16px rgba(63,138,58,0)}}
 
+/* "листайте ниже" — только на телефоне */
+.next-hint{display:none}
+@media (max-width:760px){
+  .next-hint{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:20px;z-index:39;transform:translate(-50%,0);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:700;color:var(--muted);box-shadow:0 10px 24px -12px rgba(80,50,20,.45),inset 0 0 0 1.5px var(--line);max-width:calc(100% - 180px);white-space:nowrap;transition:opacity .4s,transform .5s var(--ease)}
+  .next-hint b{color:var(--green);font-weight:900}
+  .next-hint span{overflow:hidden;text-overflow:ellipsis}
+  .next-hint svg{width:18px;height:24px;color:var(--green);flex-shrink:0;animation:nudge 1.8s ease-in-out infinite}
+  .next-hint.hide{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+  .menu-open .next-hint{opacity:0;pointer-events:none}
+}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
 /* modal */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(58,42,32,.45);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
 .modal.open{opacity:1;visibility:visible}

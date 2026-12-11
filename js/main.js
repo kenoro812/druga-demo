@@ -291,6 +291,32 @@
   track.innerHTML += track.innerHTML;
   $$('.guest', track).slice(track.children.length / 2).forEach(g => g.setAttribute('aria-hidden', 'true'));
 
+  /* ---------- logo → в самый верх ---------- */
+  $$('.logo').forEach(l => l.addEventListener('click', e => {
+    e.preventDefault();
+    document.body.classList.remove('menu-open');
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  /* ---------- «Ниже: …» подсказка для телефона ---------- */
+  const SECTIONS = [
+    ['#why', 'Почему мы'], ['#prices', 'Цены'], ['#booking', 'Бронирование'],
+    ['#calendar', 'Свободные места'], ['#rooms', 'Условия'], ['#guests', 'Наши гости'],
+    ['#rules', 'Правила'], ['#reviews', 'Отзывы'], ['#faq', 'Вопросы'], ['#contacts', 'Контакты'],
+  ].map(([s, label]) => ({ el: $(s), label })).filter(x => x.el);
+  const hint = $('#nextHint'), hintLabel = $('#nextHintLabel');
+  let nextSec = null;
+  const updateHint = () => {
+    const nearEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 300;
+    nextSec = SECTIONS.find(s => s.el.getBoundingClientRect().top > innerHeight * .55) || null;
+    hint.classList.toggle('hide', nearEnd || !nextSec);
+    if (nextSec && hintLabel.textContent !== nextSec.label) hintLabel.textContent = nextSec.label;
+  };
+  addEventListener('scroll', updateHint, { passive: true });
+  addEventListener('resize', updateHint);
+  hint.addEventListener('click', () => { if (nextSec) nextSec.el.scrollIntoView({ behavior: 'smooth' }); });
+  updateHint();
+
   /* ---------- soft parallax on hero blobs ---------- */
   const blobs = $$('.blob');
   if (matchMedia('(pointer:fine)').matches) {
